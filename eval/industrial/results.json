@@ -1,0 +1,38 @@
+{
+  "failuresensoriq_letters": {
+    "questions": 2667,
+    "accuracy": 0.27896512935883017,
+    "accuracy_macro_by_asset": 0.28546018038549,
+    "guessing": 0.2753718285214348,
+    "picks": {
+      "A": 2456,
+      "B": 199,
+      "D": 5,
+      "E": 7
+    }
+  },
+  "failuresensoriq_text": {
+    "questions": 2667,
+    "accuracy": 0.2722159730033746,
+    "accuracy_macro_by_asset": 0.28020633266802,
+    "guessing": 0.2753718285214348,
+    "picks": {
+      "A": 722,
+      "B": 748,
+      "C": 495,
+      "D": 402,
+      "E": 300
+    },
+    "accuracy_length_normalized": 0.28758905136857893
+  },
+  "diagnosticiq_letters": {
+    "questions": 6690,
+    "accuracy": 0.2677130044843049,
+    "accuracy_macro_by_asset": 0.29052960648861464,
+    "guessing": 0.2688091679123069,
+    "picks": {
+      "A": 6089,
+      "B": 601
+    }
+  }
+}
