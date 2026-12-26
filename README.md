@@ -27,13 +27,26 @@ The model architecture is a modern Transformer decoder featuring Grouped-Query A
 
 ## 📊 Evaluation
 
-All evaluations were conducted using **[simple-eval](https://github.com/Nikityyy/simple-eval)**, our open-source evaluation framework. Benchmarks are run in a zero-shot setting unless specified otherwise.
+The `Lille-130M-Instruct` evaluations were conducted using **[simple-eval](https://github.com/Nikityyy/simple-eval)**, our open-source evaluation framework. Benchmarks are run in a zero-shot setting unless specified otherwise.
 
 #### `Lille-130M-Instruct`
 
 ![Evaluations](assets/evaluations.png)
 
 > Evaluations for other LLMs are sourced from the <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard">Open LLM Leaderboard</a> or their respective model cards when benchmark data is unavailable. For Lille 140M Instruct, evaluations are performed using <a href="https://github.com/Nikityyy/simple-eval">simple-eval</a>. ARC-C and ARC-E for Smollm2 are also evaluated using <a href="https://github.com/Nikityyy/simple-eval">simple-eval</a>.
+
+#### Industrial diagnosis (`Lille-130M-Base`)
+
+| Benchmark | Questions | Accuracy | Guessing |
+|---|---|---|---|
+| [FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ), one correct answer | 2,667 | 27.9% | 27.5% |
+| [DiagnosticIQ](https://www.kaggle.com/datasets/devindesilva1710/diagnosticiq-paper-rules) | 6,690 | 26.8% | 26.9% |
+
+Lille is at guessing level on both, so don't use it for maintenance decisions.
+
+I ran both with [lm-eval](https://github.com/EleutherAI/lm-evaluation-harness) 0.4.13, zero-shot, and the answer letter with the highest log probability counts. Lille picked "A" more than 90% of the time on both. Scoring the full answer text on FailureSensorIQ gave 27.2%, or 28.8% normalized by length. Averaged over the asset types, DiagnosticIQ is 29.1%, and guessing would be 26.7%.
+
+I used Lille `d2c0511`, FailureSensorIQ `5f9a736` and the DiagnosticIQ file with SHA-256 `88394309603593d2f418390510b3087546a91d083a9aca6315266b5d96b01c3f`. I trained Lille only on FineWeb-Edu and haven't checked it for overlap with these questions. The code is in [eval/industrial](eval/industrial).
 
 ## 🚀 How to Use
 
